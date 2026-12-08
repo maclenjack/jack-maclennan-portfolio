@@ -12,7 +12,7 @@ export default defineConfig({
     environment: 'jsdom',
     coverage: {
       provider: 'v8',
-      include: ['src/*'],
+      include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/app/layout.tsx'],
       reporter: ['text', 'json-summary', 'json'],
       reportOnFailure: true
