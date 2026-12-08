@@ -12,6 +12,8 @@
  * @property githubUrl - Public GitHub repository URL.
  * @property demoUrl - Optional live demo URL.
  * @property date - Release or active period of the project.
+ * @property lastModified - ISO date when the project metadata/content was last updated.
+ * @property keyFeatures - List of key features/highlights of the project.
  */
 export interface ProjectItem {
   id: string;
@@ -25,6 +27,8 @@ export interface ProjectItem {
   githubUrl: string;
   demoUrl?: string;
   date: string;
+  lastModified?: string;
+  keyFeatures: string[];
 }
 
 /**
@@ -55,7 +59,18 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'Zod'
     ],
     githubUrl: 'https://github.com/maclenjack/CRM',
-    date: '2026-Present'
+    date: '2026-Present',
+    lastModified: '2026-12-08',
+    keyFeatures: [
+      'Dashboard with real-time metrics and analytics',
+      'Contacts management for people and organizations',
+      'Deals pipeline with Kanban board drag-and-drop',
+      'Activities tracking and timeline',
+      'Pipedrive CSV import with validation and rollback',
+      'Role-based access control (RBAC)',
+      'Soft deletes with audit trails',
+      'Optimistic UI updates for instant feedback'
+    ]
   },
   {
     id: 'jack-maclennan-portfolio',
@@ -68,7 +83,18 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     href: '/projects/jack-maclennan-portfolio',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'React'],
     githubUrl: 'https://github.com/maclenjack/jack-maclennan-portfolio',
-    date: '2024-Present'
+    date: '2024-Present',
+    lastModified: '2026-12-08',
+    keyFeatures: [
+      'Modern, responsive UI built with React and Tailwind CSS',
+      'Type-safe development with TypeScript throughout',
+      'Optimized performance with Next.js App Router',
+      'Dark mode with system preference detection',
+      'Smooth animations and transitions',
+      'Accessible markup following WCAG guidelines',
+      'SEO optimized with structured data',
+      'Comprehensive test coverage with Vitest and Playwright'
+    ]
   }
 ];
 

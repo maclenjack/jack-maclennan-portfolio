@@ -4,6 +4,7 @@ import { homeTest } from '@fixtures/Home';
 import { navBarTest } from '@fixtures/NavBar';
 import Select from '@fixtures/Select';
 import ThemeSelect from '@fixtures/ThemeSelect';
+import { EXPECTED_CONTENT, getFirstTestProject } from '@fixtures/test-data';
 import { expect, mergeTests } from '@playwright/test';
 
 const test = mergeTests(homeTest, navBarTest, hamburgerMenuTest);
@@ -20,31 +21,29 @@ describe('all devices', () => {
 
   describe('Home page content', () => {
     test('renders hero section correctly', async ({ page }) => {
-      // Check main heading
+      const { hero } = EXPECTED_CONTENT.home;
+      // Check main heading (in main content area)
       await expect(
-        page.getByRole('heading', { name: 'Jack Maclennan', level: 2 }),
+        page.getByRole('main').getByRole('heading', { name: hero.name, level: 1 }),
         'main heading should be visible'
       ).toBeVisible();
       // Check subtitle
+      await expect(page.getByText(hero.subtitle), 'subtitle should be visible').toBeVisible();
+      // Check Web Developer badge (the span in the hero section - first occurrence)
       await expect(
-        page.getByText('Building modern web experiences with React & TypeScript'),
-        'subtitle should be visible'
-      ).toBeVisible();
-      // Check Web Developer badge
-      await expect(
-        page.getByRole('heading', { name: 'Web Developer', level: 1 }),
+        page.getByRole('main').getByText(hero.badge).first(),
         'Web Developer badge should be visible'
       ).toBeVisible();
       // Check buttons
       await expect(
-        page.getByRole('link', { name: 'Explore My Work' }),
+        page.getByRole('link', { name: hero.ctaPrimary }),
         'Explore My Work button should be visible'
       ).toBeVisible();
       await expect(
-        page.getByRole('link', { name: 'Learn About Me' }),
+        page.getByRole('link', { name: hero.ctaSecondary }),
         'Learn About Me button should be visible'
       ).toBeVisible();
-      // Check portrait image (there are two images with same alt text)
+      // Check portrait image
       await expect(
         page.getByAltText('Portrait of Jack Maclennan - Web Developer').first(),
         'portrait image should be present'
@@ -52,15 +51,18 @@ describe('all devices', () => {
     });
 
     test('renders metrics section correctly', async ({ page }) => {
+      const { metrics } = EXPECTED_CONTENT.home;
       // Check section heading
       await expect(
-        page.getByRole('heading', { name: 'Quick Stats' }),
+        page.getByRole('heading', { name: metrics.heading }),
         'Quick Stats heading should be visible'
       ).toBeVisible();
-      // Check metric labels
-      const metrics = ['Years of Experience', 'Featured Project', 'Technologies Mastered', 'Computer Science'];
-      for (const metric of metrics) {
-        await expect(page.getByText(metric).first(), `metric "${metric}" should be visible`).toBeVisible();
+      // Check metric labels (in the metrics section, not nav links)
+      for (const metric of metrics.labels) {
+        await expect(
+          page.getByRole('main').getByText(metric).first(),
+          `metric "${metric}" should be visible`
+        ).toBeVisible();
       }
       // Check metric values (dynamic years of experience)
       const plusValues = page.getByText(/\+$/);
@@ -68,97 +70,94 @@ describe('all devices', () => {
     });
 
     test('renders featured project section correctly', async ({ page }) => {
+      const { featuredProject } = EXPECTED_CONTENT.home;
+      const project = getFirstTestProject();
       // Check section heading
       await expect(
-        page.getByRole('heading', { name: 'Featured Project' }),
-        'Featured Project heading should be visible'
+        page.getByRole('heading', { name: featuredProject.heading }),
+        'Latest Project heading should be visible'
       ).toBeVisible();
-      // Check project title (using the first project from constants)
-      await expect(
-        page.getByRole('heading', { name: 'Jack Maclennan Portfolio' }),
-        'project title should be visible'
-      ).toBeVisible();
+      // Check project title
+      await expect(page.getByRole('heading', { name: project.title }), 'project title should be visible').toBeVisible();
       // Check project subtitle
-      await expect(page.getByText('Personal Website & Portfolio'), 'project subtitle should be visible').toBeVisible();
+      await expect(page.getByText(project.subtitle), 'project subtitle should be visible').toBeVisible();
       // Check project description (partial match)
       await expect(
-        page.getByText('A modern, responsive portfolio website'),
+        page.getByText(project.description.substring(0, 50)),
         'project description should be visible'
       ).toBeVisible();
-      // Check technologies (some may be duplicated in skills section)
-      const technologies = ['Next.js', 'TypeScript', 'Tailwind CSS', 'React'];
-      for (const tech of technologies) {
+      // Check technologies
+      for (const tech of project.technologies.slice(0, 4)) {
         await expect(page.getByText(tech).first(), `technology "${tech}" should be visible`).toBeVisible();
       }
       // Check links
       await expect(
-        page.getByRole('link', { name: 'View Details' }),
+        page.getByRole('link', { name: featuredProject.viewDetails }),
         'View Details link should be visible'
       ).toBeVisible();
       await expect(
-        page.getByRole('link', { name: 'All Projects' }),
+        page.getByRole('link', { name: featuredProject.allProjects }),
         'All Projects link should be visible'
       ).toBeVisible();
-      // Check project image (second image with same alt text)
-      const images = page.getByAltText('Portrait of Jack Maclennan - Web Developer');
-      await expect(images, 'should have at least two images').toHaveCount(2);
+      // Check project image
+      await expect(
+        page.getByAltText(`${project.title} - ${project.subtitle}`),
+        'project image should be present'
+      ).toBeVisible();
     });
 
     test('renders skills section correctly', async ({ page }) => {
+      const { skills } = EXPECTED_CONTENT.home;
       // Check section heading
       await expect(
-        page.getByRole('heading', { name: 'Skills & Expertise' }),
+        page.getByRole('heading', { name: skills.heading }),
         'Skills & Expertise heading should be visible'
       ).toBeVisible();
       // Check technical skills heading
       await expect(
-        page.getByRole('heading', { name: 'Technical Skills' }),
+        page.getByRole('heading', { name: skills.technical }),
         'Technical Skills heading should be visible'
       ).toBeVisible();
       // Check technical skills badges
-      const technicalSkills = ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Ruby on Rails'];
-      for (const skill of technicalSkills) {
+      for (const skill of skills.technicalSkills) {
         await expect(page.getByText(skill).first(), `technical skill "${skill}" should be visible`).toBeVisible();
       }
       // Check soft skills heading
       await expect(
-        page.getByRole('heading', { name: 'Soft Skills' }),
+        page.getByRole('heading', { name: skills.soft }),
         'Soft Skills heading should be visible'
       ).toBeVisible();
       // Check soft skills badges
-      const softSkills = ['Teamwork', 'Collaboration', 'Problem-solving', 'Communication'];
-      for (const skill of softSkills) {
+      for (const skill of skills.softSkills) {
         await expect(page.getByText(skill).first(), `soft skill "${skill}" should be visible`).toBeVisible();
       }
     });
 
     test('renders navigation prompts section correctly', async ({ page }) => {
+      const { navigation } = EXPECTED_CONTENT.home;
       // Check section heading
       await expect(
-        page.getByRole('heading', { name: 'Explore Further' }),
+        page.getByRole('heading', { name: navigation.heading }),
         'Explore Further heading should be visible'
       ).toBeVisible();
       // Check navigation cards titles
-      const cardTitles = ['About Me', 'Experience', 'Projects', 'Connect'];
-      for (const title of cardTitles) {
+      for (const card of navigation.cards) {
         await expect(
-          page.getByRole('heading', { name: title }),
-          `card title "${title}" should be visible`
+          page.getByRole('heading', { name: card.title }),
+          `card title "${card.title}" should be visible`
         ).toBeVisible();
       }
       // Check card descriptions
-      const cardDescriptions = [
-        'Learn more about my background, interests, and passion for programming',
-        "Discover my professional journey and roles I've contributed to",
-        'See my work and how I bring ideas to life through code',
-        'Reach out or follow my work'
-      ];
-      for (const description of cardDescriptions) {
-        await expect(page.getByText(description), `card description "${description}" should be visible`).toBeVisible();
+      for (const card of navigation.cards) {
+        await expect(
+          page.getByText(card.description),
+          `card description "${card.description}" should be visible`
+        ).toBeVisible();
       }
-      // Check GitHub and LinkedIn links
-      await expect(page.getByText('GitHub'), 'GitHub link should be visible').toBeVisible();
-      await expect(page.getByText('LinkedIn'), 'LinkedIn link should be visible').toBeVisible();
+      // Check GitHub and LinkedIn links (in the Connect card)
+      for (const link of navigation.links) {
+        await expect(page.getByRole('link', { name: link }).last(), `${link} link should be visible`).toBeVisible();
+      }
     });
   });
 

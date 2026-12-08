@@ -1,8 +1,8 @@
-import { PROJECT_ITEMS } from '@/constants/projects';
 import { AxeBuilder } from '@axe-core/playwright';
 import { cardListTest } from '@fixtures/CardList';
 import { navBarTest } from '@fixtures/NavBar';
 import { projectsTest } from '@fixtures/Projects';
+import { EXPECTED_CONTENT, TEST_PROJECTS } from '@fixtures/test-data';
 import { expect, mergeTests } from '@playwright/test';
 import { CardListItem } from '../fixtures/CardList';
 
@@ -23,14 +23,15 @@ describe('all devices', () => {
   });
 
   test('renders projects page header and description', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Projects' }), 'page title should be visible').toBeVisible();
-    await expect(page.getByRole('article'), 'page description should be visible').toBeVisible();
+    const { projects } = EXPECTED_CONTENT;
+    await expect(page.getByRole('heading', { name: projects.heading }), 'page title should be visible').toBeVisible();
+    await expect(page.getByText(projects.description), 'page description should be visible').toBeVisible();
   });
 
   test('renders project card data', async ({ cardList }) => {
-    await expect(cardList.getListItems(), 'correct number of card items').toHaveCount(PROJECT_ITEMS.length);
+    await expect(cardList.getListItems(), 'correct number of card items').toHaveCount(TEST_PROJECTS.length);
 
-    for (const [index, item] of PROJECT_ITEMS.entries()) {
+    for (const [index, item] of TEST_PROJECTS.entries()) {
       const cardItem = new CardListItem(cardList.getWrapper(), cardList.getListItemByIndex(index));
       await cardItem.expectTitleText(item.title);
       await cardItem.expectSubtitleText(item.subtitle);

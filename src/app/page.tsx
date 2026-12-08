@@ -6,13 +6,50 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const siteUrl = 'https://www.jackmaclennan.dev';
+
 export const metadata: Metadata = {
-  title: 'Home',
+  title: {
+    absolute: 'Jack Maclennan | Software Engineer'
+  },
   description:
-    'Welcome to my portfolio website! I am a software engineer with experience mainly in web development. Please check back soon for updates on my projects and experience.'
+    'Software engineer specializing in React, TypeScript, and modern web development. Explore my projects and experience.',
+  alternates: {
+    canonical: '/'
+  },
+  authors: [{ name: 'Jack Maclennan', url: siteUrl }],
+  creator: 'Jack Maclennan',
+  publisher: 'Jack Maclennan Portfolio',
+  keywords: [
+    'software engineer',
+    'web developer',
+    'React',
+    'TypeScript',
+    'Next.js',
+    'Tailwind CSS',
+    'Ruby on Rails',
+    'PostgreSQL',
+    'Prisma',
+    'full-stack developer',
+    'portfolio'
+  ],
+  category: 'technology',
+  openGraph: {
+    type: 'website',
+    locale: 'en_NZ',
+    url: siteUrl,
+    siteName: 'Jack Maclennan Portfolio',
+    title: 'Jack Maclennan | Software Engineer',
+    description:
+      'Software engineer specializing in React, TypeScript, and modern web development. Explore my projects and experience.'
+  },
+  robots: {
+    index: true,
+    follow: true
+  }
 };
 
-/** Home page located [here](https://jack-maclennan-portfolio.vercel.app/). @source */
+/** Home page located [here](https://www.jackmaclennan.dev/). @source */
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
@@ -22,14 +59,14 @@ export default function Home() {
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-4">
               <div className="h-1 w-16 rounded-full bg-linear-to-r from-emerald-500 to-emerald-600" />
-              <h1 className="text-sm font-semibold tracking-wider text-emerald-800 uppercase dark:text-emerald-400">
+              <span className="text-sm font-semibold tracking-wider text-emerald-800 uppercase dark:text-emerald-400">
                 Web Developer
-              </h1>
+              </span>
             </div>
             <div className="space-y-4">
-              <h2 className="text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl dark:text-white">
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl dark:text-white">
                 Jack Maclennan
-              </h2>
+              </h1>
               <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
                 Building modern web experiences with React & TypeScript
               </p>
@@ -57,6 +94,8 @@ export default function Home() {
               src="/about-me/me.jpg"
               alt="Portrait of Jack Maclennan - Web Developer"
               fill
+              sizes="(min-width: 1280px) 544px, (min-width: 1024px) 50vw, 100vw"
+              loading="eager"
               className="object-cover transition-transform duration-500 hover:scale-105"
             />
             <div className="absolute inset-0 rounded-2xl bg-linear-to-t from-black/20 to-transparent" />
@@ -66,7 +105,7 @@ export default function Home() {
 
       {/* Metrics Section */}
       <section className="mb-16">
-        <h3 className="mb-8 text-2xl font-bold text-slate-800 dark:text-slate-100">Quick Stats</h3>
+        <h2 className="mb-8 text-2xl font-bold text-slate-800 dark:text-slate-100">Quick Stats</h2>
         <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
           <StatCard value="2+" label="Years of Experience" />
           <StatCard value="2" label="Projects" />
@@ -109,6 +148,7 @@ export default function Home() {
                     src={PROJECT_ITEMS[0].imageSrc}
                     alt={`${PROJECT_ITEMS[0].title} - ${PROJECT_ITEMS[0].subtitle}`}
                     fill
+                    sizes="(min-width: 1280px) 360px, (min-width: 1024px) 33vw, 100vw"
                     className="object-cover"
                   />
                 </div>
@@ -173,6 +213,61 @@ export default function Home() {
                 LinkedIn
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="mb-16" aria-labelledby="about-summary">
+        <h2 id="about-summary" className="mb-6 text-2xl font-bold text-slate-800 dark:text-slate-100">
+          About This Portfolio
+        </h2>
+        <div className="prose prose-slate dark:prose-invert max-w-none">
+          <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            This portfolio is built with <strong>Next.js 16</strong> using the App Router, <strong>React 19</strong>,
+            <strong>TypeScript</strong>, and <strong>Tailwind CSS v4</strong>. It showcases my projects, experience, and
+            skills as a web developer.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            The site features a dark mode toggle, responsive design, smooth animations, and follows accessibility best
+            practices. It&apos;s deployed on Vercel with automatic deployments from GitHub.
+          </p>
+          <p className="mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+            The codebase is open source and available on{' '}
+            <a
+              href="https://github.com/maclenjack/jack-maclennan-portfolio"
+              className="text-emerald-800 underline hover:text-emerald-900 dark:text-emerald-300 dark:hover:text-emerald-200"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+            .
+          </p>
+        </div>
+      </section>
+
+      {/* Tech Stack */}
+      <section className="mb-16" aria-labelledby="tech-stack">
+        <h2 id="tech-stack" className="mb-6 text-2xl font-bold text-slate-800 dark:text-slate-100">
+          Tech Stack
+        </h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl bg-slate-100 p-6 dark:bg-slate-700">
+            <h3 className="mb-3 text-lg font-semibold text-slate-800 dark:text-slate-100">Framework</h3>
+            <p className="text-slate-600 dark:text-slate-300">Next.js 16 (App Router)</p>
+          </div>
+          <div className="rounded-xl bg-slate-100 p-6 dark:bg-slate-700">
+            <h3 className="mb-3 text-lg font-semibold text-slate-800 dark:text-slate-100">Language</h3>
+            <p className="text-slate-600 dark:text-slate-300">TypeScript</p>
+          </div>
+          <div className="rounded-xl bg-slate-100 p-6 dark:bg-slate-700">
+            <h3 className="mb-3 text-lg font-semibold text-slate-800 dark:text-slate-100">Styling</h3>
+            <p className="text-slate-600 dark:text-slate-300">Tailwind CSS v4</p>
+          </div>
+          <div className="rounded-xl bg-slate-100 p-6 dark:bg-slate-700">
+            <h3 className="mb-3 text-lg font-semibold text-slate-800 dark:text-slate-100">Testing</h3>
+            <p className="text-slate-600 dark:text-slate-300">Vitest + Playwright</p>
           </div>
         </div>
       </section>

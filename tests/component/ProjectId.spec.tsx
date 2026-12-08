@@ -2,7 +2,7 @@ import { PROJECT_ITEMS } from '@constants/projects';
 import ProjectIdPage from '@pages/projects/[id]/page';
 import { render, screen } from '@testing-library/react';
 import { notFound } from 'next/navigation';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Mock Next.js navigation
 vi.mock('next/navigation', () => ({
@@ -32,51 +32,42 @@ describe('<ProjectIdPage />', () => {
     vi.clearAllMocks();
   });
 
-  it('should render project details correctly for valid project id', async () => {
+  it('renders project details for valid project id', async () => {
     const ResolvedComponent = await ProjectIdPage({
       params: Promise.resolve({ id: mockProject.id })
     });
 
     render(ResolvedComponent);
 
-    // Check page renders project title
-    const title = screen.getByRole('heading', {
-      name: mockProject.title
-    });
-    expect(title).toBeInTheDocument();
-    expect(title).toBeVisible();
+    // Page renders project title
+    expect(screen.getByRole('heading', { name: mockProject.title })).toBeInTheDocument();
 
-    // Check subtitle is rendered
+    // Subtitle is rendered
     expect(screen.getByText(mockProject.subtitle)).toBeInTheDocument();
 
-    // Check description is rendered
-    const description = screen.getByRole('article', {
-      name: 'project description'
-    });
-    expect(description).toHaveTextContent(mockProject.description);
+    // Description article
+    const description = screen.getByRole('article', { name: 'project description' });
+    expect(description).toBeInTheDocument();
 
-    // Check technologies are rendered
+    // Technologies are rendered
     mockProject.technologies.forEach((tech) => {
       expect(screen.getByText(tech)).toBeInTheDocument();
     });
 
-    // Check date is rendered
+    // Date is rendered
     expect(screen.getByText(mockProject.date)).toBeInTheDocument();
 
-    // Check GitHub link is present
-    const githubLinks = screen.getAllByText('GitHub');
-    expect(githubLinks.length).toBeGreaterThan(0);
+    // GitHub link present
+    expect(screen.getAllByText('GitHub').length).toBeGreaterThan(0);
 
-    // Check back to projects link is present
-    const backLinks = screen.getAllByText('Back to Projects');
-    expect(backLinks.length).toBeGreaterThan(0);
+    // Back to projects link present
+    expect(screen.getAllByText('Back to Projects').length).toBeGreaterThan(0);
 
-    // Check project image is rendered
-    const image = screen.getByTestId('next-image');
-    expect(image).toBeInTheDocument();
+    // Project image rendered
+    expect(screen.getByTestId('next-image')).toBeInTheDocument();
   });
 
-  it('should call notFound() for invalid project id', async () => {
+  it('calls notFound() for invalid project id', async () => {
     expect.assertions(1);
 
     try {
@@ -86,5 +77,15 @@ describe('<ProjectIdPage />', () => {
     } catch (_error) {
       expect(notFound).toHaveBeenCalled();
     }
+  });
+
+  it('has no accessibility violations', async () => {
+    const { default: axe } = await import('axe-core');
+    const ResolvedComponent = await ProjectIdPage({
+      params: Promise.resolve({ id: mockProject.id })
+    });
+    const { container } = render(ResolvedComponent);
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
   });
 });

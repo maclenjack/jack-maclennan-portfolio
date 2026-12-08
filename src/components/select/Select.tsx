@@ -38,7 +38,6 @@ export default function Select({ className = '', selectedOption, placeholder, on
         role="button"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label="select option"
       >
         <span className="flex grow flex-wrap gap-2 text-slate-700 dark:text-slate-300">
           {selectedOption?.selected || selectedOption?.label || placeholder?.label}
@@ -50,6 +49,7 @@ export default function Select({ className = '', selectedOption, placeholder, on
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>
@@ -67,7 +67,6 @@ export default function Select({ className = '', selectedOption, placeholder, on
             className="flex w-full cursor-pointer items-start px-4 py-3 text-slate-700 transition-colors hover:bg-slate-50 focus:bg-slate-50 sm:px-3 sm:py-2 dark:text-slate-300 dark:hover:bg-slate-700 dark:focus:bg-slate-700"
             value={option}
             role="option"
-            aria-label={`select ${option.label}`}
           >
             {option.label}
           </MenuItem>

@@ -5,7 +5,7 @@ import { SelectOption } from '@components/select/types';
 import { options, placeholder } from '@constants/theme-select';
 import clsx from 'clsx';
 import { useTheme } from 'next-themes';
-import { ReactNode, useCallback, useEffect, useState } from 'react';
+import { ReactNode } from 'react';
 import { useLocalStorage } from 'usehooks-ts';
 
 /**
@@ -26,21 +26,15 @@ export default function ThemeSelect({ className }: { className?: string }): Reac
     serializer: (value) => value
   });
 
-  const getInitialSelectedOption: () => SelectOption = useCallback(
-    () => options.find((option: SelectOption): boolean => option.value === localTheme) as SelectOption,
-    [localTheme]
-  );
-
-  const [selectedOption, setSelectedOption] = useState<SelectOption>();
-
-  useEffect(() => {
-    setSelectedOption(getInitialSelectedOption());
-  }, [getInitialSelectedOption]);
+  const selectedOption = options.find((option: SelectOption): boolean => option.value === localTheme);
 
   const onChange = (value: SelectOption) => {
-    setSelectedOption(value);
-    setLocalTheme(value.value as string);
-    setTheme(value.value as string);
+    if (typeof value.value !== 'string') {
+      throw new TypeError('Theme option values must be strings.');
+    }
+
+    setLocalTheme(value.value);
+    setTheme(value.value);
   };
 
   return (
