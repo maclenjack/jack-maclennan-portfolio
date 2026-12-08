@@ -17,14 +17,11 @@ export default function NavBar() {
       aria-label="Main navigation"
     >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          tabIndex={0}
-          role="link"
-          aria-label="home"
-          className="group flex items-center gap-3 transition-all hover:gap-4"
-        >
-          <div className="h-10 w-10 rounded-xl bg-linear-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/20 transition-transform group-hover:scale-110" />
+        <Link href="/" tabIndex={0} role="link" className="group flex items-center gap-3 transition-all hover:gap-4">
+          <div
+            className="h-10 w-10 rounded-xl bg-linear-to-br from-emerald-500 to-emerald-600 shadow-lg shadow-emerald-500/20 transition-transform group-hover:scale-110"
+            aria-hidden="true"
+          />
           <h1 className="bg-linear-to-r from-slate-900 to-slate-600 bg-clip-text text-xl font-bold text-transparent dark:from-slate-100 dark:to-slate-400">
             Jack Maclennan
           </h1>

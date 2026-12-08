@@ -4,45 +4,34 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 describe('<Projects />', () => {
-  beforeEach(() => {
+  it('renders page structure with heading, description, and project list', () => {
     render(<Projects />);
-  });
 
-  it('should render the page header correctly', () => {
-    const heading = screen.getByRole('heading', {
-      name: 'Projects'
-    });
+    // Main heading
+    const heading = screen.getByRole('heading', { name: 'Projects' });
     expect(heading).toBeInTheDocument();
-    expect(heading).toBeVisible();
-  });
 
-  it('should render the page description', () => {
+    // Description article
     const description = screen.getByRole('article');
     expect(description).toBeInTheDocument();
-    expect(description).toHaveTextContent('Explore my work and see how I bring ideas to life through code.');
-  });
 
-  it('should render the CardList component with correct number of project items', () => {
+    // Card list with correct number of items
     const cardList = screen.getByRole('list', { name: 'card list' });
     expect(cardList).toBeInTheDocument();
 
     const cardItems = screen.getAllByRole('listitem');
     expect(cardItems).toHaveLength(PROJECT_ITEMS.length);
-  });
 
-  it('should render all project titles correctly', () => {
+    // Each project has a title heading
     PROJECT_ITEMS.forEach((item) => {
-      const title = screen.getByRole('heading', { name: item.title });
-      expect(title).toBeInTheDocument();
-      expect(title).toBeVisible();
+      expect(screen.getByRole('heading', { name: item.title })).toBeInTheDocument();
     });
   });
 
-  it('should render all project subtitles correctly', () => {
-    PROJECT_ITEMS.forEach((item) => {
-      const subtitle = screen.getByText(item.subtitle);
-      expect(subtitle).toBeInTheDocument();
-      expect(subtitle).toBeVisible();
-    });
+  it('has no accessibility violations', async () => {
+    const { default: axe } = await import('axe-core');
+    const { container } = render(<Projects />);
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
   });
 });

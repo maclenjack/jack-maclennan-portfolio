@@ -13,7 +13,7 @@ export default function SocialIcons() {
   return (
     <div className="flex items-center justify-center gap-4 md:flex-row md:gap-6" role="group" aria-label="Social links">
       <Link
-        href="mailto:jackwmaclennan@gmail.com"
+        href="mailto:jack@jackmaclennan.dev"
         role="link"
         aria-label="email"
         tabIndex={0}

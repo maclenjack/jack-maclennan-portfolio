@@ -1,8 +1,8 @@
-import { EXPERIENCE_ITEMS } from '@/constants/experience';
 import { AxeBuilder } from '@axe-core/playwright';
 import { cardListTest } from '@fixtures/CardList';
 import { experienceTest } from '@fixtures/Experience';
 import { navBarTest } from '@fixtures/NavBar';
+import { EXPECTED_CONTENT, TEST_EXPERIENCE } from '@fixtures/test-data';
 import { expect, mergeTests } from '@playwright/test';
 import { CardListItem } from '../fixtures/CardList';
 
@@ -23,14 +23,15 @@ describe('all devices', () => {
   });
 
   test('renders experience page header and description', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Experience' }), 'page title should be visible').toBeVisible();
-    await expect(page.getByRole('article'), 'page description should be visible').toBeVisible();
+    const { experience } = EXPECTED_CONTENT;
+    await expect(page.getByRole('heading', { name: experience.heading }), 'page title should be visible').toBeVisible();
+    await expect(page.getByText(experience.description), 'page description should be visible').toBeVisible();
   });
 
   test('renders experience card data', async ({ cardList }) => {
-    await expect(cardList.getListItems(), 'correct number of card items').toHaveCount(EXPERIENCE_ITEMS.length);
+    await expect(cardList.getListItems(), 'correct number of card items').toHaveCount(TEST_EXPERIENCE.length);
 
-    for (const [index, item] of EXPERIENCE_ITEMS.entries()) {
+    for (const [index, item] of TEST_EXPERIENCE.entries()) {
       const cardItem = new CardListItem(cardList.getWrapper(), cardList.getListItemByIndex(index));
       await cardItem.expectTitleText(item.title);
       await cardItem.expectSubtitleText(item.subtitle);

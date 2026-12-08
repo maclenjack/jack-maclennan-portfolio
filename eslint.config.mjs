@@ -24,6 +24,7 @@ export default [
     ignores: [
       '.next',
       'node_modules',
+      '.history',
       '.gitignore',
       '.prettierrc.json',
       'eslint.config.mjs',

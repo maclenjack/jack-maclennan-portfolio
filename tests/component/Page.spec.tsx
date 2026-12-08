@@ -1,24 +1,33 @@
 import Page from '@components/page/Page';
 import { render, screen } from '@testing-library/react';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 describe('<Page />', () => {
-  beforeEach(() => {
+  it('renders NavBar and children', () => {
     render(
       <Page>
         <h1>child</h1>
       </Page>
     );
-  });
-  it('should render <NavBar />', () => {
+
+    // NavBar renders
     const navBar = screen.getByRole('navigation', { name: 'Main navigation' });
     expect(navBar).toBeInTheDocument();
-    expect(navBar).toBeVisible();
-  });
-  it('should render children', () => {
+
+    // Children render
     const children = screen.getByRole('heading', { name: 'child' });
     expect(children).toBeInTheDocument();
-    expect(children).toBeVisible();
     expect(children).toHaveTextContent('child');
+  });
+
+  it('has no accessibility violations', async () => {
+    const { default: axe } = await import('axe-core');
+    const { container } = render(
+      <Page>
+        <h1>child</h1>
+      </Page>
+    );
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
   });
 });

@@ -1,7 +1,7 @@
 import CardList from '@/components/card-list/CardList';
 import { CardListItemData } from '@/components/card-list/CardListItem';
 import { render, screen } from '@testing-library/react';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 const items: CardListItemData[] = [
   {
@@ -15,7 +15,7 @@ const items: CardListItemData[] = [
 ];
 
 describe('<CardList />', () => {
-  it('renders with provided cards', () => {
+  it('renders list with provided cards', () => {
     render(<CardList items={items} />);
 
     const list = screen.getByRole('list', { name: 'card list' });
@@ -34,5 +34,12 @@ describe('<CardList />', () => {
     render(<CardList items={[]} />);
 
     expect(screen.getByText('No cards available.')).toBeVisible();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { default: axe } = await import('axe-core');
+    const { container } = render(<CardList items={items} />);
+    const results = await axe.run(container);
+    expect(results.violations).toHaveLength(0);
   });
 });

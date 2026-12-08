@@ -33,7 +33,7 @@ export default class NavBar implements Component {
    */
   public constructor(private readonly page: Page) {
     this.navBar = this.page.getByRole('navigation', { name: 'Main navigation' });
-    this.logoLink = this.navBar.getByRole('link', { name: 'home' });
+    this.logoLink = this.navBar.getByRole('link', { name: 'Jack Maclennan' });
     this.siteLinks = new SiteLinks(
       this.navBar.getByRole('navigation', { name: 'Site links' }).filter({ visible: true })
     );

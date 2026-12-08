@@ -24,8 +24,8 @@ export default function CardList({ items }: CardListProps) {
 
   return (
     <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" aria-label="card list">
-      {items.map((item) => (
-        <CardListItem key={item.id} item={item} />
+      {items.map((item, index) => (
+        <CardListItem key={item.id} item={item} eager={index < 3} />
       ))}
     </ul>
   );

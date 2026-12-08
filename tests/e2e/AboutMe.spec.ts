@@ -20,14 +20,14 @@ describe('all devices', () => {
   });
 
   test('renders headers', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'About Me' }), 'page header should be visible').toBeVisible();
-    await expect(page.locator('h2').getByText('Jack Maclennan'), 'name header should be visible').toBeVisible();
+    await expect(page.getByRole('main').getByText('About Me'), 'page header should be visible').toBeVisible();
+    await expect(
+      page.getByRole('main').getByRole('heading', { name: 'Jack Maclennan', level: 1 }),
+      'name header should be visible'
+    ).toBeVisible();
   });
 
   test('renders image', async ({ page }) => {
-    await expect(
-      page.getByAltText('Portrait of Jack Maclennan - Web Developer'),
-      'image should be visible'
-    ).toBeVisible();
+    await expect(page.getByAltText('Portrait of Jack Maclennan'), 'image should be visible').toBeVisible();
   });
 });

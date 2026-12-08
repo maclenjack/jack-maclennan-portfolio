@@ -3,13 +3,16 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [react(), tsconfigPaths()],
+  plugins: [react()],
+  resolve: {
+    tsconfigPaths: true,
+  },
   test: {
     dir: './tests/component/',
     environment: 'jsdom',
     coverage: {
       provider: 'v8',
-      include: ['src/*'],
+      include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/app/layout.tsx'],
       reporter: ['text', 'json-summary', 'json'],
       reportOnFailure: true
